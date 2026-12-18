@@ -1,6 +1,7 @@
 import "./globals.css";
 import Analytics from "../components/Analytics";
 import { Footer, Header } from "../components/Chrome";
+import { ScrollProgressBar } from "../components/MotionPrimitives";
 import WhatsAppButton from "../components/WhatsAppButton";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <ScrollProgressBar />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
