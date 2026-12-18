@@ -9,25 +9,28 @@ import {
   FolderGit2,
   Globe,
   GraduationCap,
+  Home as HomeIcon,
   Megaphone,
   School,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Smartphone,
   Sun,
   TrendingUp,
   Users,
+  Wallet,
   Workflow,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { TextReveal } from "../components/MotionPrimitives";
-import ProjectsShowcase from "../components/ProjectsShowcase";
 import Reveal from "../components/Reveal";
 import {
   clientLogos,
   placementStats,
   programs,
+  projects,
   services,
   stats,
   testimonials,
@@ -46,55 +49,43 @@ const serviceIcons = {
 const programIcons = [Calendar, Code2, Briefcase, GraduationCap, Sun, Users];
 const heroStatIcons = [FolderGit2, Users, School, Building2];
 const placementIcons = [TrendingUp, Building2, Award, Code2];
+const projectIcons = [Wallet, HomeIcon, ShieldAlert];
 
 export default function Home() {
+  const topServices = services.slice(0, 3);
+  const bottomServices = services.slice(3, 7);
+
   return (
     <main>
       <section className="hero-dark">
+        <Image
+          src="/images/hero-dev.jpg"
+          alt="BizBein engineering team workspace"
+          fill
+          priority
+          className="hero-bg-img"
+        />
+        <div className="hero-scrim" />
         <div className="wrap">
-          <div className="two">
-            <div>
-              <TextReveal
-                text="Build Digital Products. Develop Future Talent."
-                highlight="Future Talent."
-                as="h1"
-              />
-              <Reveal delay={0.18}>
-                <p className="lead">
-                  We build websites, apps, AI tools and secure software for
-                  businesses, and train students and faculty with live
-                  project-based programs in Zirakpur, Punjab.
-                </p>
-                <div className="cta">
-                  <Link className="btn" href="/services">
-                    Explore IT Services <ArrowRight size={17} />
-                  </Link>
-                  <Link className="btn ghost-dark" href="/training">
-                    Browse Training Programs
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal direction="right" delay={0.15}>
-              <div className="hero-media">
-                <Image
-                  src="/images/hero-dev.jpg"
-                  alt="BizBein software engineer building digital products"
-                  width={620}
-                  height={400}
-                  priority
-                  className="hero-photo"
-                />
-                <div className="hero-badge">
-                  <Image
-                    src="/images/bizbein-logo.svg"
-                    alt="BizBein badge"
-                    width={28}
-                    height={28}
-                  />
-                  <span>BizBein Innovations</span>
-                </div>
+          <div className="hero-inner">
+            <TextReveal
+              text="Build Digital Products. Develop Future Talent."
+              highlight="Future Talent."
+              as="h1"
+            />
+            <Reveal delay={0.18}>
+              <p className="lead">
+                We build websites, apps, AI tools and secure software for
+                businesses, and train students and faculty with live
+                project-based programs in Zirakpur, Punjab.
+              </p>
+              <div className="cta">
+                <Link className="btn" href="/services">
+                  Explore IT Services <ArrowRight size={17} />
+                </Link>
+                <Link className="btn ghost-dark" href="/training">
+                  Browse Training Programs
+                </Link>
               </div>
             </Reveal>
           </div>
@@ -125,18 +116,29 @@ export default function Home() {
           From product development to security and automation, we help businesses
           and institutions build, scale and innovate with technology.
         </p>
+
         <div className="grid3">
-          {services.map((s, i) => {
+          {topServices.map((s, i) => {
             const Icon = serviceIcons[s.slug] || Globe;
             return (
-              <Reveal key={s.slug} delay={i * 0.04}>
+              <Reveal key={s.slug} delay={i * 0.05}>
                 <Link href={`/services/${s.slug}`} className="card">
-                  <div className="row" style={{ marginBottom: 12 }}>
-                    <span className="icon-box">
-                      <Icon size={20} color="var(--r)" />
-                    </span>
-                    <small>{s.timeline}</small>
-                  </div>
+                  <Icon size={24} color="var(--r)" style={{ marginBottom: 10 }} />
+                  <h3>{s.title}</h3>
+                  <p>{s.summary}</p>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <div className="grid4" style={{ marginTop: 18 }}>
+          {bottomServices.map((s, i) => {
+            const Icon = serviceIcons[s.slug] || Globe;
+            return (
+              <Reveal key={s.slug} delay={i * 0.05}>
+                <Link href={`/services/${s.slug}`} className="card">
+                  <Icon size={24} color="var(--r)" style={{ marginBottom: 10 }} />
                   <h3>{s.title}</h3>
                   <p>{s.summary}</p>
                 </Link>
@@ -148,7 +150,7 @@ export default function Home() {
 
       <section className="tint">
         <div className="wrap sec">
-          <div className="two" style={{ marginBottom: 28 }}>
+          <div className="training-split">
             <Reveal direction="left">
               <small className="eyebrow">OUR TRAINING</small>
               <TextReveal text="Industry-Ready Training Programs" as="h2" />
@@ -158,13 +160,15 @@ export default function Home() {
               </p>
             </Reveal>
             <Reveal direction="right" delay={0.08}>
-              <Image
-                src="/images/campus-training.jpg"
-                alt="Students and mentor collaborating at BizBein training lab"
-                width={560}
-                height={330}
-                className="training-hero-img"
-              />
+              <div className="training-diagonal">
+                <Image
+                  src="/images/campus-training.jpg"
+                  alt="Students and mentor collaborating at BizBein training lab"
+                  width={560}
+                  height={320}
+                  className="training-hero-img"
+                />
+              </div>
             </Reveal>
           </div>
 
@@ -174,13 +178,15 @@ export default function Home() {
               return (
                 <Reveal key={p.slug} delay={i * 0.05}>
                   <Link href={`/training/${p.slug}`} className="card">
-                    <div className="row" style={{ marginBottom: 10 }}>
+                    <div className="prog-head">
                       <span className="icon-box">
                         <Icon size={20} color="var(--r)" />
                       </span>
-                      <small>{p.duration}</small>
+                      <div>
+                        <h3 style={{ margin: 0 }}>{p.title}</h3>
+                        <small>{p.duration}</small>
+                      </div>
                     </div>
-                    <h3>{p.title}</h3>
                     <p>{p.summary}</p>
                   </Link>
                 </Reveal>
@@ -234,11 +240,15 @@ export default function Home() {
                 <Reveal key={title} delay={i * 0.06}>
                   <Link href={href} className={`stake s${i}`}>
                     <div>
-                      <Icon size={24} style={{ marginBottom: 10 }} />
-                      <h3>{title}</h3>
+                      <div className="row" style={{ justifyContent: "flex-start", gap: 10, marginBottom: 8 }}>
+                        <Icon size={22} />
+                        <h3 style={{ margin: 0 }}>{title}</h3>
+                      </div>
                       <p>{desc}</p>
                     </div>
-                    <ArrowRight size={18} />
+                    <div style={{ textAlign: "right" }}>
+                      <ArrowRight size={18} />
+                    </div>
                   </Link>
                 </Reveal>
               ))}
@@ -247,10 +257,63 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectsShowcase />
-
       <section className="wrap sec">
-        <TextReveal text="Trusted by Businesses & Colleges" as="h2" />
+        <small className="eyebrow">OUR WORK</small>
+        <TextReveal text="Real Projects, Real Impact" as="h2" />
+        <p className="lead" style={{ marginBottom: 24 }}>
+          Live products built by our team and students to solve real-world problems.
+        </p>
+        <div className="grid3">
+          {projects.map((p, i) => {
+            const Icon = projectIcons[i] || Code2;
+            return (
+              <Reveal key={p.id} delay={i * 0.06}>
+                <Link href="/contact" className="work-card">
+                  <div>
+                    <div className="work-head">
+                      <span
+                        className="icon-box"
+                        style={{
+                          background: `${p.accent}18`,
+                          borderColor: `${p.accent}44`,
+                        }}
+                      >
+                        <Icon size={20} color={p.accent} />
+                      </span>
+                      <div>
+                        <small style={{ color: p.accent, fontWeight: 700 }}>
+                          {p.category}
+                        </small>
+                        <h3>{p.title}</h3>
+                      </div>
+                    </div>
+                    <p style={{ color: "var(--mut)", margin: 0, fontSize: 14 }}>
+                      {p.summary}
+                    </p>
+                  </div>
+                  <div className="work-img-box">
+                    <Image
+                      src={p.image}
+                      alt={p.title}
+                      width={400}
+                      height={240}
+                      className="work-img"
+                    />
+                    <span className="work-arrow">
+                      <ArrowRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="wrap sec" style={{ paddingTop: 20 }}>
+        <div style={{ textAlign: "center" }}>
+          <TextReveal text="Trusted by Businesses & Colleges" as="h2" />
+        </div>
         <div className="logos">
           {clientLogos.map((logo) => (
             <div className="logo-pill" key={logo.name}>
@@ -262,10 +325,21 @@ export default function Home() {
           {testimonials.slice(0, 2).map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>
               <blockquote className="card" style={{ margin: 0 }}>
-                <p>“{t.quote}”</p>
-                <small>
-                  {t.name} · {t.role}
-                </small>
+                <p style={{ color: "var(--ink)" }}>“{t.quote}”</p>
+                <div className="testi-foot">
+                  <Image
+                    src={i === 0 ? "/images/md-portrait.jpg" : "/images/trainer-portrait.jpg"}
+                    alt={t.name}
+                    width={42}
+                    height={42}
+                    style={{ borderRadius: "50%", objectFit: "cover" }}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <strong style={{ display: "block", fontSize: 14 }}>{t.name}</strong>
+                    <small>{t.role}</small>
+                  </div>
+                  <ArrowRight size={16} color="var(--r)" />
+                </div>
               </blockquote>
             </Reveal>
           ))}
